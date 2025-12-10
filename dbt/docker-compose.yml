@@ -1,0 +1,11 @@
+services:
+  dbt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dbt
+    environment:
+      DBT_PROFILES_DIR: /usr/app/.dbt
+    volumes:
+      - ./.dbt:/usr/app/.dbt
+    command: dbt --profiles-dir /usr/app/.dbt debug

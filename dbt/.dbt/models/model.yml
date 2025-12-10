@@ -1,0 +1,7 @@
+version: 2
+models:
+  - name: model
+    description: "My main analytics model"
+    materialized: table
+depends_on:
+      - incremental_model

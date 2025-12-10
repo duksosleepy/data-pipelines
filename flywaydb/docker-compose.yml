@@ -1,0 +1,33 @@
+x-template: &flyway-template
+  container_name: flyway
+  hostname: flyway
+  image: redgate/flyway
+  volumes:
+    - ./sql:/flyway/sql
+    - ./conf:/flyway/conf
+    - ./migrations:/flyway/migrations
+  environments:
+    - FLYWAY_EDITION=community
+  healthcheck:
+    test: ["CMD-SHELL", "flyway", "info"]
+    interval: 10s
+    timeout: 10s
+    retries: 3
+    start_period: 10s
+
+services:
+  flyway-clean:
+    <<: *flyway-template
+    command: clean
+
+  flyway-migrate:
+    <<: *flyway-template
+    command: -connectRetries=60 migrate
+
+  flyway-info:
+    <<: *flyway-template
+    command: info
+
+  flyway-repair:
+    <<: *flyway-template
+    command: repair

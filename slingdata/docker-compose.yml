@@ -1,0 +1,18 @@
+services:
+  sling:
+    image: slingdata/sling:latest
+    volumes:
+      - ./env.yaml:/home/sling/.sling/env.yaml
+      - ./data:/data
+    environment:
+      - SLING_LOGGING=JSON
+    command: run -r replication.yaml
+    networks:
+      - nocobase-pre_nocobase-dev
+      - nocobase_nocobase
+
+networks:
+  nocobase-pre_nocobase-dev:
+    external: true
+  nocobase_nocobase:
+    external: true

@@ -1,0 +1,11 @@
+source: PG_PROD
+target: PG_PREPROD
+
+defaults:
+  mode: incremental
+
+streams:
+  public.lead:
+    object: public.lead
+    primary_key: id
+    update_key: updatedAt

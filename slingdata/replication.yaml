@@ -1,0 +1,9 @@
+source: PG_PROD
+target: PG_PREPROD
+
+defaults:
+  object: public.{stream_table}
+  mode: full-refresh
+
+streams:
+  public.*:

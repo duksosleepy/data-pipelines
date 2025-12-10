@@ -1,0 +1,21 @@
+profile-name:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: dev-hostname.region.redshift.amazonaws.com
+      user: [dev-username]
+      password: [dev-password]
+      port: 5439
+      dbname: [dev-database name]
+      schema: [dev-database schema]
+      threads: 4
+    prod:
+      type: postgres
+      host: prod-hostname.region.redshift.amazonaws.com
+      user: [prod-username]
+      password: [prod-password]
+      port: 5439
+      dbname: [prod-database name]
+      schema: [prod-database schema]
+      threads: 4

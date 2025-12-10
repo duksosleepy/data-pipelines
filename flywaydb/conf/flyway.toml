@@ -1,0 +1,8 @@
+[flyway]
+environment = "local"
+locations = ["filesystem:/flyway/migrations"]
+
+[environments.local]
+url = "jdbc:postgresql://postgres:5432/books"
+user = "postgres"
+password = "postgres"
